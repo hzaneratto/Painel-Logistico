@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Entregas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        
+        <div class="header">
+            <div id="relogio-global"></div>
+            <div class="titulo-painel">
+                ACOMPANHAMENTO <span style="font-weight: 600; margin-left: 10px;">DE ENTREGAS</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="visual-area">
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+                <div class="charts-container-left">
+                    <div class="chart-box panel-glass" style="flex: 1.5;">
+                        <div class="panel-title text-cyan">TOP 5 DESTINOS</div>
+                        <div class="chart-wrapper"><canvas id="chartBarra"></canvas></div>
+                    </div>
+                    <div class="chart-box panel-glass" style="flex: 1;">
+                        <div class="panel-title">AGENDAS HOJE</div>
+                        <div class="chart-wrapper"><canvas id="chartAgendamentos"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-area">
+                <div class="kpi-grid">
+                    <div class="kpi-panel kpi-cyan-box">
+                        <div class="kpi-label">ENTREGAS:</div>
+                        <div class="kpi-value text-cyan glow-text-cyan" id="kpi-entregas">0</div>
+                    </div>
+                    <div class="kpi-panel kpi-green-box">
+                        <div class="kpi-label">HOJE:</div>
+                        <div class="kpi-value text-green glow-text-green" id="kpi-entregues">0</div>
+                    </div>
+                    <div class="kpi-panel kpi-cyan-box">
+                        <div class="kpi-label">TRÂNSITO:</div>
+                        <div class="kpi-value text-cyan glow-text-cyan" id="kpi-transito">0</div>
+                    </div>
+                    <div class="kpi-panel kpi-orange-box">
+                        <div class="kpi-label">AGENDAS:</div>
+                        <div class="kpi-value text-orange glow-text-orange" id="kpi-agendadas">0</div>
+                    </div>
+                </div>
+
+                <div class="chart-box panel-glass terminal-box">
+                    <div class="panel-title">DESTINO</div>
+                    <div id="terminal-feed">Aguardando sinal...</div>
+                </div>
+
+                <div class="chart-box panel-glass timeline-box">
+                    <div class="panel-title">ENTREGAS 2026</div>
+                    <div class="chart-wrapper"><canvas id="chartTimeline"></canvas></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ticker-container">
+            <div class="ticker-text" id="ticker-text-1">AGUARDANDO DADOS DO SERVIDOR...</div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboardlog.js') }}"></script>
+</body>
+</html>
